@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource/archivo-narrow/latin-700.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/nanum-pen-script/latin-400.css';
+import '../styles/tokens.css';
+import '../styles/julian.css';
+import displayFont from '@fontsource/archivo-narrow/files/archivo-narrow-latin-700-normal.woff2?url';
+import sansFont from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import SectionHeader from '../components/SectionHeader.astro';
+import { links, meta, hero, now, transmute, work, writing } from '../content/site';
+
+const total = writing.show ? 4 : 3;
+const entries = work.slice(0, 3);
+const pad = (x: number) => String(x).padStart(2, '0');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={Astro.site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta name="theme-color" content="#EBCBB8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="jn-grid">
+    <a class="skip jn-link" href="#main">Skip to content</a>
+
+    <header class="hero jn-clay">
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="jn-label hero__site">amjulian.com</p>
+          <h1 class="jn-display jn-display--xl">{hero.name}</h1>
+          <p class="jn-h1">{hero.line[0]} <span class="jn-hl">{hero.line[1]}</span></p>
+          <div class="row">
+            <a class="jn-btn" href="#transmute">See Transmute</a>
+            <a class="jn-btn jn-btn--ghost" href={links.linkedin} rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        {hero.photo && (
+          <Image class="hero__photo" src={hero.photo} alt={hero.photoAlt} width={320} height={320} quality={80} loading="eager" />
+        )}
+      </div>
+    </header>
+
+    <main id="main" class="wrap stack">
+      <section class="jn-sheet block" aria-labelledby="now">
+        <SectionHeader n={1} total={total} label={now.heading} id="now" />
+        <div class="prose">{now.body.map((p) => <p>{p}</p>)}</div>
+      </section>
+
+      <section class="jn-sheet jn-sheet--lift block feature" id="transmute" aria-labelledby="transmute-h">
+        <SectionHeader n={2} total={total} label={transmute.heading} id="transmute-h" />
+        <div class="feature__grid">
+          <figure class="shot">
+            {transmute.screenshot ? (
+              <Image src={transmute.screenshot} alt={transmute.screenshotAlt} widths={[480, 800, 1240, 2136]} sizes="(min-width: 900px) 620px, calc(100vw - 98px)" />
+            ) : (
+              <div class="shot__todo" role="img" aria-label="Placeholder for a Transmute screenshot">
+                <span class="jn-label">TODO · Transmute screenshot</span>
+              </div>
+            )}
+          </figure>
+          <div class="feature__text">
+            <h3 class="jn-display jn-display--lg">{transmute.name}</h3>
+            <p class="jn-h1">{transmute.tagline}</p>
+            <div class="prose">
+              <p>{transmute.what}</p>
+              <p>{transmute.how}</p>
+            </div>
+            <p class="jn-note">{transmute.note}</p>
+            <div class="row">
+              <a class="jn-btn" href={links.transmute} rel="noopener">{transmute.cta} <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="jn-sheet block" aria-labelledby="work">
+        <SectionHeader n={3} total={total} label="Selected work" id="work" />
+        <ol class="work">
+          {entries.map((e, i) => (
+            <li>
+              <p class="jn-label">{pad(i + 1)} · {e.company}{e.role && ` · ${e.role}`}</p>
+              {e.impact
+                ? <p class="jn-h3">{e.impact}</p>
+                : <p class="todo">[TODO: one line on impact at {e.company}]</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {writing.show && (
+        <section class="jn-sheet block" aria-labelledby="writing">
+          <SectionHeader n={4} total={total} label={writing.heading} id="writing" />
+          {writing.posts.length > 0 ? (
+            <ul class="work">
+              {writing.posts.map((p) => (
+                <li>
+                  <p class="jn-label">{p.date}</p>
+                  <p class="jn-h3"><a class="jn-link" href={p.href}>{p.title}</a></p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="measure">{writing.placeholder} <a class="jn-link" href={links.linkedin} rel="noopener">LinkedIn</a>.</p>
+          )}
+        </section>
+      )}
+    </main>
+
+    <footer class="wrap foot">
+      <div>
+        <p class="jn-h3">{hero.name}</p>
+        <nav aria-label="Elsewhere">
+          <ul class="foot__links">
+            <li><a class="jn-link" href={links.linkedin} rel="noopener">LinkedIn</a></li>
+            <li><a class="jn-link" href={links.github} rel="noopener">GitHub</a></li>
+            <li><a class="jn-link" href={links.transmute} rel="noopener">Transmute</a></li>
+          </ul>
+        </nav>
+      </div>
+      <span class="jn-stamp jn-stamp--blue jn-stamp--lockup" aria-hidden="true">Julian</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .wrap { max-width: calc(var(--page-max) + 2 * var(--space-6)); margin-inline: auto; padding-inline: var(--space-6); }
+  .stack { display: grid; gap: var(--space-12); padding-block: var(--space-12); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .prose { display: grid; gap: var(--space-3); max-width: var(--measure); }
+  .measure { max-width: var(--measure); }
+  .skip { position: absolute; left: var(--space-4); top: -100px; background: var(--surface); padding: var(--space-2) var(--space-3); z-index: 1; }
+  .skip:focus { top: var(--space-4); }
+
+  .hero { border-bottom: 3px solid var(--clay); }
+  .hero__in { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); padding-block: var(--space-16) var(--space-12); }
+  .hero__text { display: grid; gap: var(--space-6); justify-items: start; }
+  .hero__site { color: var(--ink); }
+  .hero__photo { width: 160px; height: 160px; object-fit: cover; border: 2px solid var(--ink); flex: none; }
+
+  .block { display: grid; gap: var(--space-6); }
+  .feature__grid { display: grid; gap: var(--space-8); align-items: start; }
+  .feature__text { display: grid; gap: var(--space-4); justify-items: start; }
+  .shot { border: 1px solid var(--ink); background: var(--surface-alt); }
+  .shot__todo { aspect-ratio: 16 / 10; display: grid; place-items: center; padding: var(--space-4); text-align: center; }
+  .shot__todo .jn-label { color: var(--ink); }
+
+  .work { display: grid; }
+  .work li { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+  .work li:first-child { padding-top: 0; }
+  .work li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .todo { font: 500 13px/20px var(--font-mono); color: var(--ink-muted); }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding-block: var(--space-8) var(--space-16); }
+  .foot > div { display: grid; gap: var(--space-3); background: var(--surface); border: 1px solid var(--rule); padding: var(--space-4) var(--space-6); }
+  .foot__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .foot__links a { display: inline-block; padding-block: var(--space-2); }
+
+  @media (min-width: 900px) {
+    .feature__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .jn-sheet { padding: var(--space-6); }
+    .hero__in { flex-direction: column-reverse; align-items: flex-start; padding-block: var(--space-12) var(--space-8); }
+    .hero__photo { width: 96px; height: 96px; }
+    .stack { gap: var(--space-8); padding-block: var(--space-8); }
+    .foot { flex-direction: column; align-items: flex-start; }
+    .foot .jn-stamp { margin-left: var(--space-2); }
+  }
+</style>

@@ -1,0 +1,23 @@
+{
+  "name": "amjulian.com",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "todos": "grep -rn \"TODO\" src public || echo \"No TODOs left.\""
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "@fontsource/archivo-narrow": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/nanum-pen-script": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  }
+}
