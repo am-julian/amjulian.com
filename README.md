@@ -55,7 +55,7 @@ Project settings, set once in the Cloudflare dashboard (Workers & Pages → Crea
 
 | Setting | Value |
 | --- | --- |
-| Project name | `amjulian-com` (must match `name` in `wrangler.jsonc`) |
+| Project name | `amjulian` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler deploy` |
 
