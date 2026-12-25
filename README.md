@@ -2,7 +2,7 @@
 
 Julian Atehortua's personal site. One static page: who I am, what I'm building, where to find me.
 
-Built with [Astro](https://astro.build), no client-side JavaScript, no backend. Deployed on Cloudflare Pages.
+Built with [Astro](https://astro.build), no client-side JavaScript, no backend. Deployed on Cloudflare.
 
 ## Run it locally
 
@@ -48,19 +48,18 @@ IBM Plex Mono, Nanum Pen Script, all under the SIL Open Font License), so the pa
 
 ## Deploy
 
-Cloudflare Pages builds and publishes every push to `main`. Pull requests get a preview URL.
+Cloudflare builds and publishes every push to `main` (Workers Builds, connected to this repo). The site is
+static files only: `wrangler.jsonc` tells Cloudflare to serve `dist/`, and there is no Worker code.
 
-Project settings, set once in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git):
+Project settings, set once in the Cloudflare dashboard (Workers & Pages → Create → import this repository):
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | Astro |
+| Project name | `amjulian-com` (must match `name` in `wrangler.jsonc`) |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
-| Environment variable | `NODE_VERSION` = `22` |
+| Deploy command | `npx wrangler deploy` |
 
-The custom domain `amjulian.com` is attached under the project's Custom domains tab; Cloudflare issues the
-certificate. Cloudflare Web Analytics is turned on in the dashboard (project → Metrics), which adds its
-script at the edge, so there is no analytics code in this repo.
+The custom domain `amjulian.com` is attached in the project's Settings → Domains & Routes; Cloudflare issues
+the certificate. Cloudflare Web Analytics is turned on in the dashboard, so there is no analytics code in this repo.
 
 There are no secrets, API keys or environment files here, and the build needs none.
